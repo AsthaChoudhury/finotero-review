@@ -1,0 +1,3 @@
+# Finotero CRM is a private, sign-in-only app: nothing here should be crawled or indexed.
+User-agent: *
+Disallow: /

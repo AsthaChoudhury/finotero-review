@@ -1,0 +1,62 @@
+spring:
+    application:
+        name: finotero
+    datasource:
+        url: ${DB_URL:jdbc:postgresql://localhost:5432/finotero}
+        username: ${DB_USERNAME:finotero}
+        password: ${DB_PASSWORD:finotero_dev_password}
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        hibernate:
+            ddl-auto: validate
+        show-sql: ${SHOW_SQL:false}
+        properties:
+            hibernate:
+                format_sql: true
+    flyway:
+        enabled: true
+        locations: classpath:db/migration
+    servlet:
+        multipart:
+            # Spring's default is 1 MB, which rejects ordinary Excel trackers.
+            # Keep in step with MAX_UPLOAD_BYTES in frontend/src/lib/imports.ts and the proxy's body limit.
+            max-file-size: 10MB
+            max-request-size: 10MB
+    mail:
+        host: ${MAIL_HOST:}
+        port: ${MAIL_PORT:587}
+        username: ${MAIL_USERNAME:}
+        password: ${MAIL_PASSWORD:}
+        properties:
+            mail.smtp.auth: true
+            mail.smtp.starttls.enable: true
+            mail.smtp.starttls.required: true
+            mail.smtp.connectiontimeout: 10000
+            mail.smtp.timeout: 15000
+            mail.smtp.writetimeout: 15000
+
+management:
+    health:
+        mail:
+            enabled: false
+
+app:
+    business-zone: ${APP_BUSINESS_ZONE:Asia/Kolkata}
+    bootstrap:
+        admin-email: ${ADMIN_EMAIL:admin@finotero.com}
+        admin-password: ${ADMIN_INITIAL_PASSWORD:admin}
+    jwt:
+        secret: ${JWT_SECRET:}
+        expiration-ms: 900000
+        refresh-expiration-ms: 2592000000
+    cors:
+        allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    mail:
+        from: ${MAIL_FROM:}
+    drive:
+        client-id: ${GOOGLE_CLIENT_ID:}
+        client-secret: ${GOOGLE_CLIENT_SECRET:}
+        refresh-token: ${GOOGLE_DRIVE_REFRESH_TOKEN:}
+        parent-folder-id: ${GOOGLE_DRIVE_PARENT_FOLDER_ID:}
+        poll-interval-ms: ${GOOGLE_DRIVE_POLL_MS:300000}
+        share-with-customer: ${GOOGLE_DRIVE_SHARE:true}

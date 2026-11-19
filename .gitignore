@@ -1,0 +1,12 @@
+node_modules/
+target/
+dist/
+*.log
+.DS_Store
+
+# Secrets and customer data never go in git.
+.env
+.env.*
+*.xlsx
+*.xls
+*.csv
